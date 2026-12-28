@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shih4n.frames_ | Mobile Videography & Reel Editing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe8;          /* Minimalist warm beige */
+      --surface: #ebe4d9;     /* Soft matte sand */
+      --text: #1c1d20;        /* Matte charcoal */
+      --muted: #64615b;
+      --accent: #2f3e4d;      /* Deep slate blue */
+      --gold: #8f774e;        /* Matte dark gold */
+      --border: #d5ccc0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #f8f5f0;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent);
+      margin-left: 10px;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent);
+      color: #f8f5f0;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    /* Reel Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .work-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      aspect-ratio: 9 / 14;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--gold);
+    }
+
+    .work-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .work-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .work-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Packages */
+    .package-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .package-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      background-color: #f8f4ee;
+    }
+
+    .package-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+    }
+
+    .package-price {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+      border-bottom: none;
+    }
+
+    .contact-details {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 40px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+      }
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">shih4n.frames_</a>
+      <nav class="nav-links">
+        <a href="#work">Reels</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Kozhikode, Kerala · iPhone Videography &amp; Reel Editing</p>
+        <h1>Minimal Frames.<br>Timeless Reels.</h1>
+        <p>
+          Event coverage, promotional reels, and curated visual storytelling shot on iPhone and crafted with clean color grading.
+        </p>
+        <a href="#contact" class="btn">Book a Shoot</a>
+        <a href="#packages" class="btn btn-outline">View Packages</a>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <h2 class="section-title">Selected Reels</h2>
+        <p class="section-sub">Replace these placeholder cards with your Instagram reel embeds or video thumbnails.</p>
+
+        <div class="work-grid">
+          <div class="work-card">
+            <span class="work-tag">Wedding</span>
+            <h3>Kasavu Wedding Reel</h3>
+            <p>Cinematic highlights &amp; subtle warm grade.</p>
+          </div>
+          <div class="work-card">
+            <span class="work-tag">Promotional</span>
+            <h3>Shop Inauguration</h3>
+            <p>30–40 sec fast-paced launch reel.</p>
+          </div>
+          <div class="work-card">
+            <span class="work-tag">Celebration</span>
+            <h3>Bride &amp; Groom To Be</h3>
+            <p>Intimate moments, matte film aesthetic.</p>
+          </div>
+          <div class="work-card">
+            <span class="work-tag">Automotive</span>
+            <h3>Car Revealing</h3>
+            <p>Crisp delivery frames &amp; clean transitions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <h2 class="section-title">Event Packages</h2>
+        <p class="section-sub">Transparent iPhone videography &amp; reel editing rates (₹1,900 – ₹4,800).</p>
+
+        <div class="package-list">
+          <div class="package-item">
+            <span class="package-name">Birthday</span>
+            <span class="package-price">₹1,900</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">Car Revealing</span>
+            <span class="package-price">₹2,200</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">House Warming</span>
+            <span class="package-price">₹2,400</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">Anniversary</span>
+            <span class="package-price">₹2,500</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">AriKuthu Kalyanam</span>
+            <span class="package-price">₹2,800</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">Mehndi Night</span>
+            <span class="package-price">₹3,000</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">Bride To Be</span>
+            <span class="package-price">₹3,200</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">Groom To Be</span>
+            <span class="package-price">₹3,200</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">Kasavu Wedding</span>
+            <span class="package-price">₹4,200</span>
+          </div>
+          <div class="package-item">
+            <span class="package-name">Wedding</span>
+            <span class="package-price">₹4,800</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">DM for Bookings</h2>
+        <p class="section-sub">Available for events, shop launches, and custom reels across Kozhikode and nearby areas.</p>
+        <a href="https://instagram.com/shih4n.frames_" target="_blank" rel="noopener" class="btn">Message @shih4n.frames_</a>
+        <div class="contact-details">
+          <p>WhatsApp / Call: +91 XXXXX XXXXX &nbsp;·&nbsp; Instagram: @shih4n.frames_</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 shih4n.frames_ · All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
